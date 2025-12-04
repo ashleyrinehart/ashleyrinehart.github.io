@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Ashley Rinehart">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <title>Tickets</title>
+</head>
+<body> 
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="experience.html">Experience</a>
+    <a href="contact.html">Contact</a>
+    <a href="tickets.html">Tickets</a>
+</nav>
+
+<style>
+    table {
+        margin: 0 auto;
+        border-collapse: collapse;
+    }
+
+    tr {
+        display: flex;
+        justify-content: center;
+    }
+
+    td {
+        width: 30px;
+        height: 30px;
+        margin: 3px;   /* <<< spacing restored */
+    }
+
+    .color1 {background-color: grey;}
+    .color2 {background-color: green;}
+    .color3 {background-color: grey;}
+    .color4 {background-color: green;}
+    .color5 {background-color: grey;}
+    .color6 {background-color: red;}
+</style>
+
+<br><br>
+
+<table class="center">
+
+    <tr>
+        <td colspan="19" 
+            style="height: 60px; width: 150px; background-color: lightgrey; 
+                   text-align:center; font-weight:bold;">
+            STAGE
+        </td>
+    </tr>
+
+    <!-- ROWS (each has 19 td) -->
+
+    <tr> 
+        <td></td><td></td><td class="color6"></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr> 
+        <td></td><td></td><td class="color6"></td><td class="color6"></td><td></td>
+        <td></td><td class="color6"></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr> 
+        <td></td><td></td><td></td><td class="color6"></td><td></td>
+        <td class="color6"></td><td class="color6"></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr> 
+        <td></td><td class="color6"></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td class="color6"></td><td></td>
+        <td class="color6"></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr> 
+        <td class="color6"></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td class="color6"></td><td class="color6"></td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr> 
+        <td class="color6"></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td class="color6"></td><td class="color6"></td>
+        <td></td><td class="color6"></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+    </tr>
+
+    <tr> 
+        <td class="color6"></td><td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td class="color6"></td><td class="color6"></td>
+        <td></td><td class="color6"></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+    </tr>
+
+</table>
+
+<br><br><br>
+
+<script>
+    const tdElements = document.querySelectorAll('td');
+
+    tdElements.forEach((td) => {
+        if(td.classList.length === 0){
+            td.classList.add('color1');
+        }
+    });
+
+    tdElements.forEach((td) => {
+        td.addEventListener('click', () => {
+
+            if (td.classList.contains('color1')) {
+                td.classList.remove('color1');
+                td.classList.add('color2');
+            }
+            else if (td.classList.contains('color2')) {
+                td.classList.remove('color2');
+                td.classList.add('color3');
+            }
+            else if (td.classList.contains('color3')) {
+                td.classList.remove('color3');
+                td.classList.add('color4');
+            }
+            else if (td.classList.contains('color4')) {
+                td.classList.remove('color4');
+                td.classList.add('color5');
+            }
+            else if (td.classList.contains('color5')) {
+                td.classList.remove('color5');
+                td.classList.add('color6');
+            }
+            else if (td.classList.contains('color6')) {
+                td.classList.remove('color6');
+                td.classList.add('color1');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
